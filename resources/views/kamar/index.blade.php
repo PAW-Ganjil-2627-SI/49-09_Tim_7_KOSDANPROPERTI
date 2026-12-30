@@ -5,7 +5,9 @@
 @section('content')
     <h1>Data Kamar Kos</h1>
 
-    <a href="{{ route('kamar.create') }}">+ Tambah Kamar</a>
+    @if (auth()->user()->role === 'admin')
+<a href="{{ route('kamar.create') }}">+ Tambah Kamar</a>
+@endif
     <br><br>
 
     <table>
@@ -26,13 +28,15 @@
             <td>Rp{{ number_format($kamar->harga, 0, ',', '.') }}</td>
             <td>{{ $kamar->fasilitas }}</td>
             <td>
-                <a href="{{ route('kamar.edit', $kamar) }}">Edit</a> |
+                @if (auth()->user()->role === 'admin')
+<a href="{{ route('kamar.edit', $kamar) }}">Edit</a> |
                 <form action="{{ route('kamar.destroy', $kamar) }}" method="POST" style="display:inline"
                       onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                     @csrf
                     @method('DELETE')
                     <button type="submit">Hapus</button>
                 </form>
+@endif
             </td>
         </tr>
         @endforeach
